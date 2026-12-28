@@ -140,7 +140,7 @@ export default function MyAccount() {
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-medium text-navy">{item.name}</p>
                         <p className="mt-0.5 text-xs text-ink/45">
-                          {item.category} · Size {item.size}
+                          {item.category} · Size {item.size}{item.color ? ` · ${item.color}` : ''}
                         </p>
                         <p className="mt-1 text-sm font-semibold text-navy">{formatINR(item.price)}</p>
                         <div className="mt-2 flex items-center gap-3">
@@ -235,7 +235,7 @@ export default function MyAccount() {
                     <div key={`${order._id}-${item.productId}-${item.size}`} className="flex items-center gap-2 rounded-lg bg-navy/5 p-1.5 pr-3">
                       {item.image && <img src={item.image} alt="" className="h-9 w-8 rounded object-cover" />}
                       <span className="text-[11px] text-navy/70">
-                        {item.productName} · {item.size} × {item.quantity}
+                        {item.productName} · {item.size}{item.color ? ` · ${item.color}` : ''} × {item.quantity}
                       </span>
                     </div>
                   ))}

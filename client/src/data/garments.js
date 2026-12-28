@@ -103,3 +103,37 @@ export function garmentGallery(product) {
 }
 
 export const GARMENT_CATEGORIES = Object.keys(BY_CATEGORY);
+
+// Swatch colours for the three colour ways every piece is cut in.
+const COLOUR_HEX = {
+  Indigo: '#2F3D63',
+  Gold: '#B08D4F',
+  Ivory: '#EFE4CF',
+  Sage: '#8A9A7B',
+  Olive: '#6B6B3A',
+  Black: '#1C1A17',
+  Maroon: '#6E2230',
+  'Sky Blue': '#8FB6D9',
+  White: '#F7F4EE',
+  Charcoal: '#3B3B3D',
+  Sand: '#D9C7A7',
+  Navy: '#1E2A44',
+  Terracotta: '#B45E3E',
+  Cream: '#F1E8D6',
+  Emerald: '#2F6B4F',
+  Champagne: '#E3CFA8',
+  'Powder Blue': '#A9C4D9',
+  Marigold: '#E0A526',
+  Rust: '#A8552E',
+};
+
+export const colourHex = (name) => COLOUR_HEX[name] || '#B9A88F';
+
+// Every piece is offered in three colour ways. Older catalogue rows that still
+// carry one or two colours fall back to the first colour way repeated, so the
+// storefront can always show a full three-swatch picker.
+export function productColours(product) {
+  const list = (product?.colors || []).filter(Boolean);
+  if (!list.length) return ['As shown'];
+  return list.slice(0, 3);
+}

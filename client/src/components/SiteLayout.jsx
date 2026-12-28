@@ -4,6 +4,7 @@ import Footer from './Footer.jsx';
 import MobileNav from './MobileNav.jsx';
 import Navbar from './Navbar.jsx';
 import BackToTop from './BackToTop.jsx';
+import ScrollProgress from './ScrollProgress.jsx';
 import WhatsAppFloat from './WhatsAppFloat.jsx';
 
 export default function SiteLayout() {
@@ -11,6 +12,7 @@ export default function SiteLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <ScrollProgress />
       <Navbar />
       <main className="flex-1 pb-20 md:pb-0">
         <Outlet />

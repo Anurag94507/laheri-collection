@@ -494,7 +494,7 @@ export default function Collections() {
               </dl>
               <button
                 type="button"
-                onClick={() => addItem(product, product.sizes?.[0] || 'Free Size', 1)}
+                onClick={() => addItem(product, product.sizes?.[0] || 'Free Size', 1, product.colors?.[0] || '')}
                 className="btn-navy btn-sm mt-4 w-full"
               >
                 Add size {product.sizes?.[0] || 'Free'} to bag

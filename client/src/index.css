@@ -414,6 +414,36 @@
   box-shadow: 0 30px 50px -26px rgba(25, 22, 18, 0.55);
 }
 
+/* Scroll cue in the hero */
+.scroll-cue {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(255, 252, 246, 0.3);
+}
+
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 14px;
+  background: #c4a972;
+  animation: scrollCue 1.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scrollCue {
+  0% {
+    transform: translateX(-16px);
+  }
+  100% {
+    transform: translateX(36px);
+  }
+}
+
 /* Decorative helpers */
 .texture-indigo {
   background-color: #14110d;

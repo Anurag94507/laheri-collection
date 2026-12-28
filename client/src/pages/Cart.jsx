@@ -98,7 +98,7 @@ export default function Cart() {
                         {item.name}
                       </Link>
                       <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-ink/40">
-                        Size {item.size} · {item.category}
+                        Size {item.size}{item.color ? ` · ${item.color}` : ''} · {item.category}
                       </p>
                     </div>
                     <button type="button" onClick={() => removeItem(item.key)} className="text-ink/30 transition hover:text-error" aria-label={`Remove ${item.name}`}>

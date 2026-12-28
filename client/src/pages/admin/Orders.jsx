@@ -206,6 +206,7 @@ export default function Orders() {
                   <tr className="text-[10px] uppercase tracking-[0.12em] text-ink/35">
                     <th className="px-3 py-2 font-medium">Item</th>
                     <th className="px-3 py-2 font-medium">Size</th>
+                    <th className="px-3 py-2 font-medium">Colour</th>
                     <th className="px-3 py-2 text-right font-medium">Qty</th>
                     <th className="px-3 py-2 text-right font-medium">Amount</th>
                   </tr>
@@ -215,6 +216,7 @@ export default function Orders() {
                     <tr key={`${item.productId}-${index}`} className="border-t border-navy/5">
                       <td className="px-3 py-2 text-navy/75">{item.productName}</td>
                       <td className="px-3 py-2 text-ink/50">{item.size}</td>
+                      <td className="px-3 py-2 text-ink/50">{item.color || '—'}</td>
                       <td className="px-3 py-2 text-right text-ink/50">{item.quantity}</td>
                       <td className="px-3 py-2 text-right font-medium text-navy">{formatINRDecimal(item.totalPrice)}</td>
                     </tr>

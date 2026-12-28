@@ -200,7 +200,7 @@ export default function Checkout() {
           city: form.city.trim(),
           pincode: form.type === 'home' ? form.pincode.trim() : '',
         },
-        items: items.map((item) => ({ productId: item.productId, size: item.size, quantity: item.quantity })),
+        items: items.map((item) => ({ productId: item.productId, size: item.size, color: item.color || '', quantity: item.quantity })),
         couponCode: coupon?.code || '',
         paymentMethod: form.paymentMethod,
         payment,
@@ -247,8 +247,8 @@ export default function Checkout() {
             </div>
             <div className="mt-4 space-y-1 border-t border-navy/10 pt-4 text-xs text-ink/55">
               {confirmed.items.map((item) => (
-                <p key={`${item.productId}-${item.size}`} className="flex justify-between gap-4">
-                  <span>{item.productName} · {item.size} × {item.quantity}</span>
+                <p key={`${item.productId}-${item.size}-${item.color || ''}`} className="flex justify-between gap-4">
+                  <span>{item.productName} · {item.size}{item.color ? ` · ${item.color}` : ''} × {item.quantity}</span>
                   <span>{formatINRDecimal(item.totalPrice)}</span>
                 </p>
               ))}
@@ -466,7 +466,7 @@ export default function Checkout() {
                   <img src={item.image} alt="" className="h-16 w-14 flex-none rounded object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-navy">{item.name}</p>
-                    <p className="text-[11px] text-ink/40">Size {item.size} · Qty {item.quantity}</p>
+                    <p className="text-[11px] text-ink/40">Size {item.size}{item.color ? ` · ${item.color}` : ''} · Qty {item.quantity}</p>
                   </div>
                   <p className="text-xs font-medium text-navy">{formatINRDecimal(item.price * item.quantity)}</p>
                 </div>

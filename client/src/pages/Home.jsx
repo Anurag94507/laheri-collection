@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { getProducts } from '../api/index.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
@@ -8,6 +8,7 @@ import ClothingRack from '../components/ClothingRack.jsx';
 import QuickView from '../components/QuickView.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Parallax from '../components/Parallax.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import { toast } from '../store/toast.js';
 import { whatsappHref } from '../components/SendCodeLinks.jsx';
@@ -105,6 +106,14 @@ const SHOP_FLOOR = [
   },
 ];
 
+const RIBBON = [
+  'Free alterations in 3 days',
+  'Fitted in the shop at Sultanpur',
+  'Cash · UPI · Cards',
+  'New arrivals every week',
+  'Delivery across Uttar Pradesh',
+];
+
 const WHY_US = [
   { title: 'Fabric first', text: 'Cotton, linen and wool blends felt by hand before they ever reach the rail.' },
   { title: 'Fitted in the shop', text: 'Free alterations within three days, measured by the people who cut the cloth.' },
@@ -115,6 +124,12 @@ const WHY_US = [
 export default function Home() {
   const { settings } = useSettings();
   const reduce = useReducedMotion();
+  const heroRef = useRef(null);
+  const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const heroImageY = useTransform(heroScroll, [0, 1], ['5%', '-5%']);
+  const heroImageScale = useTransform(heroScroll, [0, 1], [1.14, 1.22]);
+  const heroCopyY = useTransform(heroScroll, [0, 1], [0, -42]);
+  const heroCopyOpacity = useTransform(heroScroll, [0, 0.8], [1, 0.1]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(null);
@@ -194,9 +209,9 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Editorial split hero                                             */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-b border-ink/10">
+      <section ref={heroRef} className="border-b border-ink/10">
         <div className="container-x grid items-center gap-9 py-9 sm:py-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:py-16 xl:py-20">
-          <div>
+          <motion.div style={reduce ? undefined : { y: heroCopyY, opacity: heroCopyOpacity }}>
             <p className="eyebrow-line">
               Laheri Collection · {shop?.city || 'Sultanpur'}
             </p>
@@ -241,7 +256,7 @@ export default function Home() {
                 <IconTruck size={13} className="text-gold-dark" /> 2–4 day delivery
               </li>
             </ul>
-          </div>
+          </motion.div>
 
           <motion.figure
             initial={reduce ? false : { clipPath: 'inset(0 0 0 100%)' }}
@@ -250,14 +265,15 @@ export default function Home() {
             className="relative"
           >
             <div className="relative overflow-hidden bg-[#e9e2d6]">
-              <img
+              <motion.img
                 src="/images/photos/cloth-3.jpg"
                 alt="Man in a navy tailored two-piece suit and white shirt, photographed on location"
                 width="900"
                 height="1100"
                 fetchPriority="high"
                 decoding="async"
-                className="h-[380px] w-full object-cover object-[50%_16%] sm:h-[500px] lg:h-[560px] xl:h-[600px] lg:object-[50%_20%]"
+                style={reduce ? undefined : { y: heroImageY, scale: heroImageScale }}
+                className="h-[380px] w-full object-cover object-[50%_16%] will-change-transform sm:h-[500px] lg:h-[560px] xl:h-[600px] lg:object-[50%_20%]"
               />
               <span
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent"
@@ -265,6 +281,12 @@ export default function Home() {
               />
               <span className="absolute bottom-4 left-4 bg-cream/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
 Campaign 01 — Occasion dressing
+              </span>
+              <span
+                className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-2.5 bg-ink/40 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.28em] text-cream backdrop-blur-sm sm:flex"
+                aria-hidden="true"
+              >
+                Scroll <span className="scroll-cue" />
               </span>
             </div>
             <figcaption className="mt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-ink/40">
@@ -318,6 +340,25 @@ Campaign 01 — Occasion dressing
         )}
       </section>
 
+      {/* Ribbon — a slow brass ticker between the rail and the floor */}
+      <div className="overflow-hidden border-b border-ink/10 bg-navy py-3 text-cream" aria-hidden="true">
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center">
+              {RIBBON.map((item) => (
+                <span
+                  key={`${copy}-${item}`}
+                  className="flex items-center gap-8 whitespace-nowrap px-5 text-[10px] font-semibold uppercase tracking-[0.3em]"
+                >
+                  {item}
+                  <IconSparkles size={12} className="text-gold-light" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* ---------------------------------------------------------------- */}
       {/* Categories                                                       */}
       {/* ---------------------------------------------------------------- */}
@@ -330,12 +371,12 @@ Campaign 01 — Occasion dressing
           />
           <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 lg:grid-cols-3">
             {CATEGORY_TILES.map((tile, index) => (
-              <Reveal key={tile.label} delay={index * 0.05}>
+              <Reveal key={tile.label} delay={index * 0.06} variant="zoom">
                 <Link
                   to={`/collections?category=${encodeURIComponent(tile.category)}`}
                   className="group block h-full"
                 >
-                  <div className="overflow-hidden bg-[#e9e2d6]">
+                  <Parallax className="bg-[#e9e2d6]" distance={16} scale={1.14}>
                     <img
                       src={tile.image}
                       alt={`${tile.alt} — ${tile.label} at Laheri Collection`}
@@ -343,9 +384,9 @@ Campaign 01 — Occasion dressing
                       height="1100"
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[3/4] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                      className="aspect-[3/4] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
-                  </div>
+                  </Parallax>
                   <div className="mt-3 flex items-start justify-between gap-3 border-t border-ink/15 pt-3">
                     <div>
                       <p className="text-[9px] font-semibold uppercase tracking-[0.26em] text-ink/35">
@@ -422,12 +463,9 @@ Campaign 01 — Occasion dressing
         ) : (
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
             {featured.map((product, index) => (
-              <ProductCard
-                key={product._id}
-                product={product}
-                index={index}
-                onQuickView={setSelected}
-              />
+              <Reveal key={product._id} delay={index * 0.07} y={46}>
+                <ProductCard product={product} index={index} onQuickView={setSelected} />
+              </Reveal>
             ))}
           </div>
         )}
@@ -455,19 +493,23 @@ Campaign 01 — Occasion dressing
             {SHOP_FLOOR.map((shot, index) => (
               <Reveal
                 key={shot.caption}
-                delay={index * 0.06}
+                delay={index * 0.08}
+                duration={0.9}
+                variant="mask"
                 className={index % 2 === 1 ? 'lg:mt-12' : ''}
               >
                 <figure>
-                  <img
-                    src={shot.image}
-                    alt={shot.alt}
-                    width={shot.width}
-                    height={shot.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/5] w-full object-cover"
-                  />
+                  <Parallax distance={20} scale={1.14}>
+                    <img
+                      src={shot.image}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  </Parallax>
                   <figcaption className="mt-2.5 text-[10px] uppercase tracking-[0.16em] text-ink/45">
                     {shot.caption}
                   </figcaption>
@@ -553,7 +595,7 @@ Campaign 01 — Occasion dressing
           </div>
           <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_US.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.05} className="border-t border-ink/20 pt-4">
+              <Reveal key={item.title} delay={index * 0.07} duration={0.65} variant="left" className="border-t border-ink/20 pt-4">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.26em] text-gold-dark">
                   0{index + 1}
                 </p>

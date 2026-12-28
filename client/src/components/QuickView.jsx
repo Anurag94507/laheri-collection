@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { garmentImage } from '../data/garments.js';
+import { garmentImage, productColours } from '../data/garments.js';
+import { ColourPicker } from './ColourSwatches.jsx';
 import { useCart } from '../store/cart.js';
 import { useBagFx } from '../store/bagFx.js';
 import { toast } from '../store/toast.js';
@@ -18,6 +19,7 @@ export default function QuickView({ product, onClose }) {
   const bump = useBagFx((state) => state.bump);
   const stageRef = useRef(null);
   const [size, setSize] = useState('');
+  const [colour, setColour] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [dragging, setDragging] = useState(false);
 
@@ -25,6 +27,7 @@ export default function QuickView({ product, onClose }) {
     if (!product) return;
     const sizes = product.sizes || [];
     setSize(sizes.includes('L') ? 'L' : sizes[0] || 'Free Size');
+    setColour(product.colors?.[0] || '');
     setQuantity(1);
   }, [product]);
 
@@ -42,9 +45,10 @@ export default function QuickView({ product, onClose }) {
       toast.error('This piece is out of stock. Call the shop for the next batch.');
       return false;
     }
-    addItem(product, chosenSize, quantity);
+    const chosenColour = colour || product.colors?.[0] || '';
+    addItem(product, chosenSize, quantity, chosenColour);
     bump();
-    toast.success(`${product.name} (${chosenSize}) is in your bag.`);
+    toast.success(`${product.name} (${chosenSize}, ${chosenColour}) is in your bag.`);
     return true;
   };
 
@@ -55,6 +59,7 @@ export default function QuickView({ product, onClose }) {
   };
 
   const off = product ? discountPercent(product) : 0;
+  const colours = product ? productColours(product) : [];
 
   return (
     <AnimatePresence>
@@ -149,6 +154,13 @@ export default function QuickView({ product, onClose }) {
                 </div>
 
                 <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-ink/60">{product.description}</p>
+
+                <div className="mt-5">
+                  <p className="label">
+                    Colour · <span className="text-navy/70">{colour || colours[0]}</span>
+                  </p>
+                  <ColourPicker colors={colours} value={colour || colours[0]} onChange={setColour} compact />
+                </div>
 
                 <div className="mt-5">
                   <p className="label">Size</p>

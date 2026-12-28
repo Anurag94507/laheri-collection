@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { discountPercent, formatINR } from '../utils/format.js';
-import { garmentImage, garmentSecondImage } from '../data/garments.js';
+import { garmentImage, garmentSecondImage, productColours } from '../data/garments.js';
+import { ColourDots } from './ColourSwatches.jsx';
 import { useCart } from '../store/cart.js';
 import { useBagFx } from '../store/bagFx.js';
 import { toast } from '../store/toast.js';
@@ -19,6 +20,7 @@ export default function ProductCard({ product, onQuickView, showCompare = false,
   const off = discountPercent(product);
   const sizes = product.sizes || [];
   const defaultSize = sizes[0] || 'Free Size';
+  const colours = productColours(product);
   const second = garmentSecondImage(product);
 
   const quickAdd = async (event) => {
@@ -26,9 +28,9 @@ export default function ProductCard({ product, onQuickView, showCompare = false,
     event.stopPropagation();
     const rect = imageRef.current?.getBoundingClientRect();
     await tossToBag({ image: garmentImage(product), rect });
-    addItem(product, defaultSize, 1);
+    addItem(product, defaultSize, 1, colours[0]);
     bump();
-    toast.success(`${product.name} — size ${defaultSize} is in your bag.`);
+    toast.success(`${product.name} — size ${defaultSize}, ${colours[0]} is in your bag.`);
   };
 
   return (
@@ -120,6 +122,12 @@ export default function ProductCard({ product, onQuickView, showCompare = false,
             <IconStar size={11} filled className="text-gold" />
             <span>{product.rating}</span>
             <span className="text-ink/30">({product.reviewCount})</span>
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <ColourDots colors={colours} />
+            <span className="text-[10px] uppercase tracking-[0.14em] text-ink/40">
+              {colours.length} colour ways
+            </span>
           </div>
         </div>
         <div className="flex-none text-right">

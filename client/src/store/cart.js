@@ -1,17 +1,18 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-const keyFor = (productId, size) => `${productId}::${size}`;
+const keyFor = (productId, size, color = '') => `${productId}::${size}::${color}`;
 
 export const useCart = create(
   persist(
     (set) => ({
       items: [],
       coupon: null,
-      addItem: (product, size, quantity = 1) =>
+      addItem: (product, size, quantity = 1, color = '') =>
         set((state) => {
           const chosenSize = size || product.sizes?.[0] || 'Free Size';
-          const key = keyFor(product._id, chosenSize);
+          const chosenColour = color || product.colors?.[0] || '';
+          const key = keyFor(product._id, chosenSize, chosenColour);
           const existing = state.items.find((item) => item.key === key);
           const price = Number(product.effectivePrice ?? (product.discountPrice > 0 ? product.discountPrice : product.price));
           const maxStock = Math.max(Number(product.stock) || 10, 1);
@@ -37,6 +38,7 @@ export const useCart = create(
                 image: product.images?.[0] || '',
                 category: product.category,
                 size: chosenSize,
+                color: chosenColour,
                 maxStock,
                 quantity: Math.min(quantity, maxStock),
               },

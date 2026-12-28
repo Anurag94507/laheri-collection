@@ -137,9 +137,9 @@ export default function TrackOrder() {
 
               <div className="mt-5 space-y-2">
                 {order.items.map((item) => (
-                  <div key={`${item.productId}-${item.size}`} className="flex items-center gap-3 text-xs">
+                  <div key={`${item.productId}-${item.size}-${item.color || ''}`} className="flex items-center gap-3 text-xs">
                     <img src={item.image} alt="" className="h-12 w-10 flex-none rounded object-cover" />
-                    <span className="flex-1 text-navy/70">{item.productName} · {item.size} × {item.quantity}</span>
+                    <span className="flex-1 text-navy/70">{item.productName} · {item.size}{item.color ? ` · ${item.color}` : ''} × {item.quantity}</span>
                     <span className="font-medium text-navy">{formatINRDecimal(item.totalPrice)}</span>
                   </div>
                 ))}

@@ -10,7 +10,8 @@ import QuickView from '../components/QuickView.jsx';
 import { useCart } from '../store/cart.js';
 import { useBagFx } from '../store/bagFx.js';
 import { toast } from '../store/toast.js';
-import { garmentGallery, garmentImage } from '../data/garments.js';
+import { garmentGallery, garmentImage, productColours } from '../data/garments.js';
+import { ColourPicker } from '../components/ColourSwatches.jsx';
 import { discountPercent, formatINR } from '../utils/format.js';
 import { markBag, pointOverBag, tossToBag } from '../utils/toss.js';
 import {
@@ -45,6 +46,7 @@ export default function ProductDetail() {
   const [error, setError] = useState('');
   const [active, setActive] = useState(0);
   const [size, setSize] = useState('');
+  const [colour, setColour] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [guideOpen, setGuideOpen] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -59,6 +61,7 @@ export default function ProductDetail() {
         setProduct(data.product);
         setRelated(data.related || []);
         setSize(data.product.sizes?.includes('L') ? 'L' : data.product.sizes?.[0] || 'Free Size');
+        setColour(data.product.colors?.[0] || '');
         setActive(0);
         setQuantity(1);
       })
@@ -96,6 +99,7 @@ export default function ProductDetail() {
 
   const off = discountPercent(product);
   const images = garmentGallery(product);
+  const colours = productColours(product);
   const shop = settings?.shop;
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const waShare = `https://wa.me/?text=${encodeURIComponent(
@@ -107,9 +111,9 @@ export default function ProductDetail() {
       toast.error('This piece is out of stock. Call the shop for the next batch.');
       return false;
     }
-    addItem(product, size, quantity);
+    addItem(product, size, quantity, colour || colours[0]);
     bump();
-    toast.success(`${product.name} (${size}) is in your bag.`);
+    toast.success(`${product.name} (${size}, ${colour || colours[0]}) is in your bag.`);
     return true;
   };
 
@@ -264,6 +268,13 @@ export default function ProductDetail() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="mt-6">
+            <p className="label">
+              Colour · <span className="text-navy/70">{colour || colours[0]}</span>
+            </p>
+            <ColourPicker colors={colours} value={colour || colours[0]} onChange={setColour} />
           </div>
 
           <div className="mt-6 flex items-center gap-4">

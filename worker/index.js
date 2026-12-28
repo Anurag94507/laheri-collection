@@ -164,6 +164,37 @@ async function seed(env) {
   await env.DB.batch(statements);
 }
 
+// One-time catalogue update: every seeded piece now comes in three colour ways.
+// Existing rows only change when they still carry fewer than three colours, so
+// anything the shopkeeper edited in the admin panel is left alone.
+async function migrateColours(env) {
+  const done = await env.DB.prepare("SELECT v FROM meta WHERE k = 'colors_v3'").first();
+  if (done) return;
+  const statements = [];
+  for (const seedProduct of SEED_PRODUCTS) {
+    const row = await env.DB.prepare('SELECT json FROM docs WHERE collection = ? AND id = ?')
+      .bind('products', seedProduct._id)
+      .first();
+    if (!row) continue;
+    let current;
+    try {
+      current = JSON.parse(row.json);
+    } catch {
+      continue;
+    }
+    if (Array.isArray(current.colors) && current.colors.length >= 3) continue;
+    statements.push(
+      env.DB.prepare('INSERT OR REPLACE INTO docs (collection, id, json) VALUES (?, ?, ?)').bind(
+        'products',
+        seedProduct._id,
+        JSON.stringify({ ...current, colors: seedProduct.colors })
+      )
+    );
+  }
+  statements.push(env.DB.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('colors_v3', '1')"));
+  await env.DB.batch(statements);
+}
+
 const listDocs = async (env, collection) => {
   const result = await env.DB.prepare('SELECT json FROM docs WHERE collection = ?').bind(collection).all();
   return (result.results || []).map((row) => JSON.parse(row.json));
@@ -584,6 +615,11 @@ async function handleApi(request, env, url) {
   };
 
   await seed(env);
+  try {
+    await migrateColours(env);
+  } catch {
+    // A failed catalogue update must never take the storefront down.
+  }
   const settings = await readSettings(env);
 
   /* ---- health ---- */
@@ -1083,6 +1119,7 @@ async function handleApi(request, env, url) {
               image: String(item.image || ''),
               category: String(item.category || ''),
               size: String(item.size || ''),
+              color: String(item.color || ''),
               quantity: Math.max(1, Math.min(Number(item.quantity) || 1, 10)),
             }))
           : [];
@@ -1270,6 +1307,7 @@ async function handleApi(request, env, url) {
           productName: product.name,
           category: product.category,
           size: String(raw.size || product.sizes?.[0] || 'M'),
+          color: String(raw.color || ''),
           quantity,
           unitPrice: round(unitPrice),
           totalPrice: round(unitPrice * quantity),
