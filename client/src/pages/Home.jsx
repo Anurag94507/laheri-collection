@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { getProducts } from '../api/index.js';
+import LookbookHero from '../components/LookbookHero.jsx';
+import ScrollLookbook from '../components/ScrollLookbook.jsx';
 import { useSettings } from '../context/SettingsContext.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
 import ClothingRack from '../components/ClothingRack.jsx';
@@ -27,8 +28,6 @@ import {
   IconTruck,
   IconWhatsApp,
 } from '../components/Icons.jsx';
-
-const EASE = [0.22, 1, 0.36, 1];
 
 const ASSURANCES = [
   { icon: IconCheck, text: 'Free alterations in 3 days' },
@@ -123,13 +122,6 @@ const WHY_US = [
 
 export default function Home() {
   const { settings } = useSettings();
-  const reduce = useReducedMotion();
-  const heroRef = useRef(null);
-  const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const heroImageY = useTransform(heroScroll, [0, 1], ['5%', '-5%']);
-  const heroImageScale = useTransform(heroScroll, [0, 1], [1.14, 1.22]);
-  const heroCopyY = useTransform(heroScroll, [0, 1], [0, -42]);
-  const heroCopyOpacity = useTransform(heroScroll, [0, 0.8], [1, 0.1]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(null);
@@ -202,100 +194,9 @@ export default function Home() {
     toast.success('Opening WhatsApp to confirm your subscription.');
   };
 
-  const headline = ['A rack built', 'for every', 'occasion'];
-
   return (
     <div>
-      {/* ---------------------------------------------------------------- */}
-      {/* Editorial split hero                                             */}
-      {/* ---------------------------------------------------------------- */}
-      <section ref={heroRef} className="border-b border-ink/10">
-        <div className="container-x grid items-center gap-9 py-9 sm:py-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:py-16 xl:py-20">
-          <motion.div style={reduce ? undefined : { y: heroCopyY, opacity: heroCopyOpacity }}>
-            <p className="eyebrow-line">
-              Laheri Collection · {shop?.city || 'Sultanpur'}
-            </p>
-
-            <h1 className="mt-5 font-display text-[40px] leading-[0.99] tracking-[-0.01em] text-ink sm:text-[54px] lg:text-[62px] xl:text-[68px]">
-              {headline.map((line, index) => (
-                <span key={line} className="block overflow-hidden pb-[0.06em]">
-                  <motion.span
-                    className="block"
-                    initial={reduce ? false : { y: '108%' }}
-                    animate={{ y: '0%' }}
-                    transition={{ duration: 0.62, delay: 0.06 + index * 0.07, ease: EASE }}
-                  >
-                    {index === 2 ? <em className="font-normal italic">{line}</em> : line}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/60 sm:text-[15px]">
-              Menswear cut for the wedding, the office, the pooja and the ordinary Tuesday. Try it on at
-              Dariyapur Chauraha, or have it delivered across Uttar Pradesh.
-            </p>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="#new-arrivals" className="btn-navy">
-                Walk the rail <IconArrowRight size={15} />
-              </a>
-              <Link to="/collections" className="btn-outline">
-                View all collections
-              </Link>
-            </div>
-
-            <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-ink/45">
-              <li className="flex items-center gap-2">
-                <IconCheck size={13} className="text-gold-dark" /> Free alterations
-              </li>
-              <li className="flex items-center gap-2">
-                <IconClock size={13} className="text-gold-dark" /> In-store fitting
-              </li>
-              <li className="flex items-center gap-2">
-                <IconTruck size={13} className="text-gold-dark" /> 2–4 day delivery
-              </li>
-            </ul>
-          </motion.div>
-
-          <motion.figure
-            initial={reduce ? false : { clipPath: 'inset(0 0 0 100%)' }}
-            animate={{ clipPath: 'inset(0 0 0 0%)' }}
-            transition={{ duration: 0.95, delay: 0.16, ease: EASE }}
-            className="relative"
-          >
-            <div className="relative overflow-hidden bg-[#e9e2d6]">
-              <motion.img
-                src="/images/photos/cloth-3.jpg"
-                alt="Man in a navy tailored two-piece suit and white shirt, photographed on location"
-                width="900"
-                height="1100"
-                fetchPriority="high"
-                decoding="async"
-                style={reduce ? undefined : { y: heroImageY, scale: heroImageScale }}
-                className="h-[380px] w-full object-cover object-[50%_16%] will-change-transform sm:h-[500px] lg:h-[560px] xl:h-[600px] lg:object-[50%_20%]"
-              />
-              <span
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-              <span className="absolute bottom-4 left-4 bg-cream/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
-Campaign 01 — Occasion dressing
-              </span>
-              <span
-                className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-2.5 bg-ink/40 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.28em] text-cream backdrop-blur-sm sm:flex"
-                aria-hidden="true"
-              >
-                Scroll <span className="scroll-cue" />
-              </span>
-            </div>
-            <figcaption className="mt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-ink/40">
-              <span>The navy suit, styled for a wedding</span>
-              <span className="text-gold-dark">Sultanpur</span>
-            </figcaption>
-          </motion.figure>
-        </div>
-      </section>
+      <LookbookHero products={products} />
 
       {/* Assurance strip */}
       <div className="border-b border-ink/10 bg-paper">
@@ -358,6 +259,8 @@ Campaign 01 — Occasion dressing
           ))}
         </div>
       </div>
+
+      <ScrollLookbook products={products} />
 
       {/* ---------------------------------------------------------------- */}
       {/* Categories                                                       */}

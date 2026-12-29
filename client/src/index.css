@@ -444,6 +444,79 @@
   }
 }
 
+/* ---------------------------------------------------------------- */
+/* Editorial lookbook hero + pinned scroll story                     */
+/* ---------------------------------------------------------------- */
+.lookbook-hero {
+  background:
+    radial-gradient(95% 80% at 16% 8%, rgba(255, 252, 246, 0.94) 0%, rgba(255, 252, 246, 0) 58%),
+    radial-gradient(80% 85% at 88% 70%, rgba(196, 169, 114, 0.2) 0%, rgba(196, 169, 114, 0) 58%),
+    #efe6d8;
+}
+
+.lookbook-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(25, 22, 18, 0.02) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+@keyframes lookbookBreathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+.lookbook-breathe {
+  animation: lookbookBreathe 9s ease-in-out infinite alternate;
+  transform-origin: 50% 40%;
+}
+
+.story-section {
+  height: 340vh;
+}
+
+@media (max-width: 639px) {
+  .story-section {
+    height: 300vh;
+  }
+}
+
+.story-wash {
+  background:
+    radial-gradient(110% 80% at 50% 4%, rgba(255, 252, 246, 0.92) 0%, rgba(244, 236, 223, 0) 58%),
+    linear-gradient(180deg, #f2e9dc 0%, #ebdfce 100%);
+}
+
+.story-cue {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(25, 22, 18, 0.18);
+}
+
+.story-cue::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 14px;
+  background: #9c7c42;
+  animation: scrollCue 1.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 /* Decorative helpers */
 .texture-indigo {
   background-color: #14110d;
