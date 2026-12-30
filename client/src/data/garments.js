@@ -1,63 +1,63 @@
-// Real product photography for the storefront.
+// Product visuals for the storefront.
 //
 // The catalogue photographs that ship with the shop are generic apparel shots,
-// so each seeded piece is paired with the photograph that actually shows that
-// kind of garment. Anything the shopkeeper uploads through the admin panel (a
-// real photograph of the actual piece) always takes priority.
-const PHOTO = {
-  indigoHanger: '/images/photos/cloth-2.jpg',
-  blackTeeHanger: '/images/photos/cloth-6.jpg',
-  studioTee: '/images/shop/tee-studio.jpg',
-  whiteShirt: '/images/photos/cloth-7.jpg',
-  flatlayShirts: '/images/photos/cloth-5.jpg',
-  blueStriped: '/images/photos/cloth-4.jpg',
-  blueSuit: '/images/photos/cloth-1.jpg',
-  navySuit: '/images/photos/cloth-3.jpg',
-  bomber: '/images/photos/cloth-9.jpg',
-  denimJacket: '/images/photos/cloth-12.jpg',
-  whiteTee: '/images/photos/cloth-10.jpg',
-  graphicTee: '/images/photos/cloth-11.jpg',
+// so each seeded piece is shown with its own garment illustration card, except
+// where a real photograph clearly shows that exact piece. Anything the
+// shopkeeper uploads through the admin panel always wins. The lookbook uses the
+// same helpers, so a piece clicked in the lookbook opens with the same image.
+const art = (slug) => `/images/products/${slug}.svg`;
+
+const PHOTO_PIECES = {
+  'formal-white': {
+    image: '/images/photos/cloth-7.jpg',
+    alt: 'Crisp white poplin shirt worn with a patterned tie and a navy blazer',
+  },
+  'formal-blue': {
+    image: '/images/photos/cloth-4.jpg',
+    alt: 'Sky-blue striped formal shirt worn with a blue tie',
+  },
+  'formal-check': {
+    image: '/images/photos/cloth-5.jpg',
+    alt: 'Dark check, ivory and burgundy formal shirts laid out on a wooden table',
+  },
 };
 
-const BY_SLUG = {
-  'kurta-royal': PHOTO.indigoHanger,
-  'kurta-ivory': PHOTO.whiteShirt,
-  'kurta-printed': PHOTO.flatlayShirts,
-  'kurta-olive': PHOTO.bomber,
-  'kurta-black': PHOTO.blackTeeHanger,
-  'sherwani-ivory': PHOTO.blueSuit,
-  'sherwani-maroon': PHOTO.navySuit,
-  'sherwani-indigo': PHOTO.blueStriped,
-  'sherwani-sage': PHOTO.denimJacket,
-  'formal-blue': PHOTO.blueStriped,
-  'formal-white': PHOTO.whiteShirt,
-  'formal-check': PHOTO.flatlayShirts,
-  'formal-linen': PHOTO.studioTee,
-  'casual-olive': PHOTO.bomber,
-  'casual-navy': PHOTO.graphicTee,
-  'casual-denim': PHOTO.denimJacket,
-  'casual-hoodie': PHOTO.studioTee,
-  'festive-maroon': PHOTO.navySuit,
-  'festive-gold': PHOTO.blueSuit,
-  'festive-green': PHOTO.denimJacket,
-  'dhoti-cream': PHOTO.flatlayShirts,
-  'dhoti-black': PHOTO.blackTeeHanger,
-};
+// Slugs that have their own illustration card in /public/images/products.
+const ART_SLUGS = new Set([
+  'casual-denim',
+  'casual-hoodie',
+  'casual-navy',
+  'casual-olive',
+  'dhoti-black',
+  'dhoti-cream',
+  'festive-gold',
+  'festive-green',
+  'festive-maroon',
+  'formal-blue',
+  'formal-check',
+  'formal-linen',
+  'formal-white',
+  'kurta-black',
+  'kurta-ivory',
+  'kurta-olive',
+  'kurta-printed',
+  'kurta-royal',
+  'sherwani-indigo',
+  'sherwani-ivory',
+  'sherwani-maroon',
+  'sherwani-sage',
+]);
 
-const BY_CATEGORY = {
-  Kurta: [PHOTO.indigoHanger, PHOTO.whiteShirt, PHOTO.flatlayShirts, PHOTO.bomber],
-  Sherwani: [PHOTO.blueSuit, PHOTO.navySuit, PHOTO.blueStriped, PHOTO.denimJacket],
-  'Formal Shirt': [PHOTO.blueStriped, PHOTO.whiteShirt, PHOTO.flatlayShirts, PHOTO.studioTee],
-  'Casual Wear': [PHOTO.bomber, PHOTO.graphicTee, PHOTO.denimJacket, PHOTO.whiteTee],
-  'Festive Special': [PHOTO.navySuit, PHOTO.blueSuit, PHOTO.denimJacket, PHOTO.bomber],
-  Dhoti: [PHOTO.flatlayShirts, PHOTO.blackTeeHanger],
-};
+const FALLBACK_PHOTO = '/images/photos/cloth-2.jpg';
 
 const isPlaceholder = (src) => !src || /\.svg(\?.*)?$/i.test(src);
+const isUpload = (src) => typeof src === 'string' && (/^https?:/i.test(src) || src.includes('/uploads/'));
+const isRealPhoto = (src) =>
+  typeof src === 'string' && !isPlaceholder(src) && (/^https?:/i.test(src) || /\.(jpe?g|png|webp|avif)(\?.*)?$/i.test(src));
 
 const slugOf = (product) => {
-  if (product.slug) return product.slug;
-  return String(product._id || '').replace(/^prd_/, '');
+  if (product?.slug) return product.slug;
+  return String(product?._id || '').replace(/^prd_/, '');
 };
 
 const hashOf = (value) => {
@@ -68,41 +68,54 @@ const hashOf = (value) => {
   return hash;
 };
 
+// The storefront image for a piece. Order: admin upload, matched real photo,
+// own illustration card, stored photograph, generic fallback.
+export function garmentImage(product) {
+  if (!product) return FALLBACK_PHOTO;
+  const slug = slugOf(product);
+
+  const uploaded = (product.images || []).find(isUpload);
+  if (uploaded) return uploaded;
+
+  const photo = PHOTO_PIECES[slug];
+  if (photo) return photo.image;
+
+  if (ART_SLUGS.has(slug)) return art(slug);
+
+  const stored = (product.images || []).find(isRealPhoto);
+  return stored || FALLBACK_PHOTO;
+}
+
+// Alt text that matches garmentImage.
+export function garmentAlt(product) {
+  if (!product) return 'Garment at Laheri Collection';
+  const slug = slugOf(product);
+  const uploaded = (product.images || []).find(isUpload);
+  if (uploaded) return product.name;
+  const photo = PHOTO_PIECES[slug];
+  if (photo) return photo.alt;
+  return `${product.name}, garment illustration`;
+}
+
 // A genuine second photograph for the hover swap. Fabric-weave swatches and
-// placeholder SVGs are not photographs, so they never count as the second look.
+// illustration cards are not photographs, so they never count as the second look.
 export function garmentSecondImage(product) {
-  const real = (src) =>
-    src && !isPlaceholder(src) && (/^https?:/i.test(src) || /\.(jpe?g|png|webp|avif)(\?.*)?$/i.test(src));
-  const rest = (product?.images || []).filter(real);
+  const rest = (product?.images || []).filter(isRealPhoto);
   const primary = garmentImage(product);
-  return rest.find((src) => src !== primary && (src.includes('/uploads/') || /^https?:/i.test(src)))
-    || rest.find((src) => src !== primary)
+  return rest.find((src) => src !== primary && isUpload(src))
+    || rest.find((src) => src !== primary && !isUpload(src) && src.includes('/uploads/'))
     || null;
 }
 
-export function garmentImage(product) {
-  if (!product) return PHOTO.indigoHanger;
-  const slug = slugOf(product);
-  if (BY_SLUG[slug]) return BY_SLUG[slug];
-
-  // Anything the shop uploads itself (a photo of the actual piece) wins over
-  // the catalogue photography.
-  const stored = product.images?.[0];
-  if (!isPlaceholder(stored) && (/^https?:/i.test(stored) || stored.includes('/uploads/'))) return stored;
-
-  const pool = BY_CATEGORY[product.category] || [PHOTO.indigoHanger, PHOTO.whiteShirt, PHOTO.bomber];
-  return pool[hashOf(slug) % pool.length];
-}
-
-// Extra shots for the detail page: the hanging shot plus any other real
-// photographs the shop has attached to the piece.
+// Extra shots for the detail page: the main image plus any other photographs
+// the shop has attached to the piece.
 export function garmentGallery(product) {
   const primary = garmentImage(product);
-  const rest = (product?.images || []).filter((src) => !isPlaceholder(src) && src !== primary);
-  return [...new Set([primary, ...rest])].slice(0, 4);
+  const uploads = (product?.images || []).filter((src) => isUpload(src) && src !== primary);
+  return [...new Set([primary, ...uploads])].slice(0, 4);
 }
 
-export const GARMENT_CATEGORIES = Object.keys(BY_CATEGORY);
+export const GARMENT_CATEGORIES = ['Kurta', 'Sherwani', 'Formal Shirt', 'Casual Wear', 'Festive Special', 'Dhoti'];
 
 // Swatch colours for the three colour ways every piece is cut in.
 const COLOUR_HEX = {

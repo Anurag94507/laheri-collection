@@ -5,6 +5,8 @@
 // open all agree. Real photographs are used only where they clearly show the
 // named piece; every other piece uses its own catalogue illustration card
 // instead of an unrelated stock photo.
+import { garmentAlt, garmentImage } from './garments.js';
+
 const art = (slug) => `/images/products/${slug}.svg`;
 
 const PHOTO_PIECES = {
@@ -113,19 +115,10 @@ function fallbackPiece(id) {
   return { id, ...base, href: '/collections' };
 }
 
+// Use the same visual helper as the product cards and detail pages, so a look
+// and the piece it links to always show the same image.
 function liveVisual(id, product) {
-  // A photograph uploaded through the admin panel is always the real piece.
-  const uploaded = (product.images || []).find(
-    (src) => typeof src === 'string' && (/^https?:/i.test(src) || src.includes('/uploads/'))
-  );
-  if (uploaded) return { image: uploaded, alt: product.name };
-
-  const photo = PHOTO_PIECES[id];
-  if (photo) return photo;
-
-  const slug = product.slug || String(product._id || id).replace(/^prd_/, '');
-  if (PIECES[id]) return { image: PIECES[id].image, alt: `${product.name}, garment illustration` };
-  return { image: art(slug), alt: `${product.name}, garment illustration` };
+  return { image: garmentImage(product), alt: garmentAlt(product) };
 }
 
 function resolvePieces(ids, byId) {
