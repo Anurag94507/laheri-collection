@@ -2,58 +2,48 @@
 //
 // Every piece points at a real catalogue id, and each look uses the same piece
 // as its cover, so the large look image, the floating cards and the links they
-// open all agree. Real photographs are used only where they clearly show the
-// named piece; every other piece uses its own catalogue illustration card
-// instead of an unrelated stock photo.
+// open all agree. Images and alt text come from garments.js, the single source
+// of product visuals for the whole storefront.
 import { garmentAlt, garmentImage } from './garments.js';
 
-const art = (slug) => `/images/products/${slug}.svg`;
-
-const PHOTO_PIECES = {
-  'prd_formal-white': {
-    image: '/images/photos/cloth-7.jpg',
-    alt: 'Crisp white poplin shirt worn with a patterned tie and a navy blazer',
-  },
-  'prd_formal-blue': {
-    image: '/images/photos/cloth-4.jpg',
-    alt: 'Sky-blue striped formal shirt worn with a blue tie',
-  },
-  'prd_formal-check': {
-    image: '/images/photos/cloth-5.jpg',
-    alt: 'Dark check, ivory and burgundy formal shirts laid out on a wooden table',
-  },
-};
-
 // Fallback entries keep the stage complete while the catalogue loads or if a
-// piece is retired. Their images match the live visuals above.
+// piece is retired. Their images come from garments.js, like the live ones.
 const PIECES = {
-  'prd_formal-white': { name: 'Crisp White Poplin Shirt', category: 'Formal Shirt', image: PHOTO_PIECES['prd_formal-white'].image },
-  'prd_formal-blue': { name: 'Sky Blue Cotton Formal Shirt', category: 'Formal Shirt', image: PHOTO_PIECES['prd_formal-blue'].image },
-  'prd_formal-check': { name: 'Charcoal Check Formal Shirt', category: 'Formal Shirt', image: PHOTO_PIECES['prd_formal-check'].image },
-  'prd_formal-linen': { name: 'Sand Linen Office Shirt', category: 'Formal Shirt', image: art('formal-linen') },
-  'prd_sherwani-indigo': { name: 'Indigo Brocade Sherwani', category: 'Sherwani', image: art('sherwani-indigo') },
-  'prd_sherwani-ivory': { name: 'Ivory Zari Sherwani Set', category: 'Sherwani', image: art('sherwani-ivory') },
-  'prd_sherwani-maroon': { name: 'Maroon Velvet Sherwani', category: 'Sherwani', image: art('sherwani-maroon') },
-  'prd_dhoti-cream': { name: 'Cream Handloom Dhoti', category: 'Dhoti', image: art('dhoti-cream') },
-  'prd_festive-gold': { name: 'Gold Thread Festive Nehru Jacket', category: 'Festive Special', image: art('festive-gold') },
-  'prd_festive-maroon': { name: 'Maroon Silk Blend Festive Kurta', category: 'Festive Special', image: art('festive-maroon') },
-  'prd_festive-green': { name: 'Emerald Embroidered Kurta', category: 'Festive Special', image: art('festive-green') },
-  'prd_kurta-royal': { name: 'Royal Indigo Cotton Kurta', category: 'Kurta', image: art('kurta-royal') },
-  'prd_kurta-ivory': { name: 'Pearl Ivory Chikankari Kurta', category: 'Kurta', image: art('kurta-ivory') },
-  'prd_kurta-printed': { name: 'Jaipur Block Print Kurta', category: 'Kurta', image: art('kurta-printed') },
-  'prd_casual-hoodie': { name: 'Terracotta Fleece Hoodie', category: 'Casual Wear', image: art('casual-hoodie') },
-  'prd_casual-olive': { name: 'Olive Heavy Cotton T-Shirt', category: 'Casual Wear', image: art('casual-olive') },
-  'prd_casual-denim': { name: 'Slim Fit Stretch Jeans', category: 'Casual Wear', image: art('casual-denim') },
-  'prd_casual-navy': { name: 'Navy Pique Polo T-Shirt', category: 'Casual Wear', image: art('casual-navy') },
+  'prd_formal-white': { name: 'Crisp White Poplin Shirt', category: 'Formal Shirt' },
+  'prd_formal-blue': { name: 'Sky Blue Cotton Formal Shirt', category: 'Formal Shirt' },
+  'prd_formal-check': { name: 'Charcoal Check Formal Shirt', category: 'Formal Shirt' },
+  'prd_formal-linen': { name: 'Sand Linen Office Shirt', category: 'Formal Shirt' },
+  'prd_sherwani-indigo': { name: 'Indigo Brocade Sherwani', category: 'Sherwani' },
+  'prd_sherwani-ivory': { name: 'Ivory Zari Sherwani Set', category: 'Sherwani' },
+  'prd_sherwani-maroon': { name: 'Maroon Velvet Sherwani', category: 'Sherwani' },
+  'prd_dhoti-cream': { name: 'Cream Handloom Dhoti', category: 'Dhoti' },
+  'prd_festive-gold': { name: 'Gold Thread Festive Nehru Jacket', category: 'Festive Special' },
+  'prd_festive-maroon': { name: 'Maroon Silk Blend Festive Kurta', category: 'Festive Special' },
+  'prd_festive-green': { name: 'Emerald Embroidered Kurta', category: 'Festive Special' },
+  'prd_kurta-royal': { name: 'Royal Indigo Cotton Kurta', category: 'Kurta' },
+  'prd_kurta-ivory': { name: 'Pearl Ivory Chikankari Kurta', category: 'Kurta' },
+  'prd_kurta-printed': { name: 'Jaipur Block Print Kurta', category: 'Kurta' },
+  'prd_casual-hoodie': { name: 'Terracotta Fleece Hoodie', category: 'Casual Wear' },
+  'prd_casual-olive': { name: 'Olive Heavy Cotton T-Shirt', category: 'Casual Wear' },
+  'prd_casual-denim': { name: 'Slim Fit Stretch Jeans', category: 'Casual Wear' },
+  'prd_casual-navy': { name: 'Navy Pique Polo T-Shirt', category: 'Casual Wear' },
 };
+
+// Visual for a catalogue piece known only by its id.
+function staticVisual(id, name) {
+  const stub = { _id: id, name };
+  return { image: garmentImage(stub), alt: garmentAlt(stub) };
+}
 
 const LOOKS = [
   {
     id: 'boardroom',
     number: '01',
     title: 'The boardroom',
-    hero: PHOTO_PIECES['prd_formal-white'].image,
-    alt: PHOTO_PIECES['prd_formal-white'].alt,
+    ...(() => {
+      const v = staticVisual('prd_formal-white', 'Crisp White Poplin Shirt');
+      return { hero: v.image, alt: v.alt };
+    })(),
     focus: '50% 36%',
     mainProductId: 'prd_formal-white',
     pieceIds: ['prd_formal-white', 'prd_formal-blue', 'prd_formal-check'],
@@ -66,8 +56,10 @@ const LOOKS = [
     id: 'wedding',
     number: '02',
     title: 'The wedding guest',
-    hero: art('sherwani-indigo'),
-    alt: 'Indigo brocade sherwani with gold zari trim and buttons, garment illustration',
+    ...(() => {
+      const v = staticVisual('prd_sherwani-indigo', 'Indigo Brocade Sherwani');
+      return { hero: v.image, alt: v.alt };
+    })(),
     focus: '50% 50%',
     mainProductId: 'prd_sherwani-indigo',
     pieceIds: ['prd_sherwani-indigo', 'prd_sherwani-ivory', 'prd_dhoti-cream'],
@@ -80,8 +72,10 @@ const LOOKS = [
     id: 'festive',
     number: '03',
     title: 'The festive kurta',
-    hero: art('festive-maroon'),
-    alt: 'Maroon silk blend festive kurta with gold trim and buttons, garment illustration',
+    ...(() => {
+      const v = staticVisual('prd_festive-maroon', 'Maroon Silk Blend Festive Kurta');
+      return { hero: v.image, alt: v.alt };
+    })(),
     focus: '50% 50%',
     mainProductId: 'prd_festive-maroon',
     pieceIds: ['prd_festive-maroon', 'prd_kurta-ivory', 'prd_kurta-printed'],
@@ -94,8 +88,10 @@ const LOOKS = [
     id: 'offduty',
     number: '04',
     title: 'The off-duty edit',
-    hero: art('casual-hoodie'),
-    alt: 'Terracotta fleece hoodie, garment illustration',
+    ...(() => {
+      const v = staticVisual('prd_casual-hoodie', 'Terracotta Fleece Hoodie');
+      return { hero: v.image, alt: v.alt };
+    })(),
     focus: '50% 50%',
     mainProductId: 'prd_casual-hoodie',
     pieceIds: ['prd_casual-hoodie', 'prd_casual-denim', 'prd_casual-olive'],
@@ -112,12 +108,13 @@ const STORY_ORDER = ['wedding', 'boardroom', 'festive'];
 function fallbackPiece(id) {
   const base = PIECES[id];
   if (!base) return null;
-  return { id, ...base, href: '/collections' };
+  const visual = staticVisual(id, base.name);
+  return { id, ...base, image: visual.image, alt: visual.alt, href: '/collections' };
 }
 
 // Use the same visual helper as the product cards and detail pages, so a look
 // and the piece it links to always show the same image.
-function liveVisual(id, product) {
+function liveVisual(product) {
   return { image: garmentImage(product), alt: garmentAlt(product) };
 }
 
@@ -126,7 +123,7 @@ function resolvePieces(ids, byId) {
     .map((id) => {
       const live = byId.get(id);
       if (!live) return fallbackPiece(id);
-      const visual = liveVisual(id, live);
+      const visual = liveVisual(live);
       return {
         id,
         name: live.name,
@@ -144,7 +141,7 @@ export function buildLookbook(products = []) {
   const looks = LOOKS.map((look) => {
     const pieces = resolvePieces(look.pieceIds, byId);
     const liveMain = byId.get(look.mainProductId);
-    const visual = liveMain ? liveVisual(look.mainProductId, liveMain) : null;
+    const visual = liveMain ? liveVisual(liveMain) : null;
     return {
       ...look,
       hero: visual?.image || look.hero,
