@@ -20,6 +20,22 @@ const PHOTO_PIECES = {
     image: '/images/photos/cloth-5.jpg',
     alt: 'Dark check, ivory and burgundy formal shirts laid out on a wooden table',
   },
+  'kurta-royal': {
+    image: '/images/products/kurta-royal.png',
+    alt: 'Indigo cotton kurta with a mandarin collar and gold-toned buttons',
+  },
+  'kurta-ivory': {
+    image: '/images/products/kurta-ivory.png',
+    alt: 'Pearl ivory kurta with white chikankari embroidery on the chest',
+  },
+  'kurta-printed': {
+    image: '/images/products/kurta-printed.png',
+    alt: 'Sage green kurta with Jaipur floral block print',
+  },
+  'kurta-black': {
+    image: '/images/products/kurta-black.png',
+    alt: 'Midnight black cotton Pathani kurta with a stand collar',
+  },
 };
 
 // Slugs that have their own illustration card in /public/images/products.
@@ -37,11 +53,7 @@ const ART_SLUGS = new Set([
   'formal-check',
   'formal-linen',
   'formal-white',
-  'kurta-black',
-  'kurta-ivory',
   'kurta-olive',
-  'kurta-printed',
-  'kurta-royal',
   'sherwani-indigo',
   'sherwani-ivory',
   'sherwani-maroon',
