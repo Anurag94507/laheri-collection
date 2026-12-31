@@ -36,6 +36,30 @@ const PHOTO_PIECES = {
     image: '/images/products/kurta-black.jpg',
     alt: 'Midnight black cotton Pathani kurta with a stand collar',
   },
+  'sherwani-ivory': {
+    image: '/images/products/sherwani-ivory.jpg',
+    alt: 'Ivory zari sherwani with tonal embroidery and covered buttons',
+  },
+  'sherwani-maroon': {
+    image: '/images/products/sherwani-maroon.jpg',
+    alt: 'Deep maroon velvet sherwani with gold buttons over a cream churidar',
+  },
+  'sherwani-indigo': {
+    image: '/images/products/sherwani-indigo.jpg',
+    alt: 'Indigo brocade sherwani with gold buttons and an ivory churidar',
+  },
+  'sherwani-sage': {
+    image: '/images/products/sherwani-sage.jpg',
+    alt: 'Sage silk sherwani with a self-pattern weave and antique brass buttons',
+  },
+  'formal-linen': {
+    image: '/images/products/formal-linen.jpg',
+    alt: 'Sand linen office shirt with a soft collar and chest pocket',
+  },
+  'festive-maroon': {
+    image: '/images/products/festive-maroon.jpg',
+    alt: 'Maroon silk-blend festive kurta with a gold border and matching stole',
+  },
 };
 
 // Slugs that have their own illustration card in /public/images/products.
@@ -48,16 +72,10 @@ const ART_SLUGS = new Set([
   'dhoti-cream',
   'festive-gold',
   'festive-green',
-  'festive-maroon',
   'formal-blue',
   'formal-check',
-  'formal-linen',
   'formal-white',
   'kurta-olive',
-  'sherwani-indigo',
-  'sherwani-ivory',
-  'sherwani-maroon',
-  'sherwani-sage',
 ]);
 
 const FALLBACK_PHOTO = '/images/photos/cloth-2.jpg';
