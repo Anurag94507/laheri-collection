@@ -21,19 +21,19 @@ const PHOTO_PIECES = {
     alt: 'Dark check, ivory and burgundy formal shirts laid out on a wooden table',
   },
   'kurta-royal': {
-    image: '/images/products/kurta-royal.png',
+    image: '/images/products/kurta-royal.jpg',
     alt: 'Indigo cotton kurta with a mandarin collar and gold-toned buttons',
   },
   'kurta-ivory': {
-    image: '/images/products/kurta-ivory.png',
+    image: '/images/products/kurta-ivory.jpg',
     alt: 'Pearl ivory kurta with white chikankari embroidery on the chest',
   },
   'kurta-printed': {
-    image: '/images/products/kurta-printed.png',
+    image: '/images/products/kurta-printed.jpg',
     alt: 'Sage green kurta with Jaipur floral block print',
   },
   'kurta-black': {
-    image: '/images/products/kurta-black.png',
+    image: '/images/products/kurta-black.jpg',
     alt: 'Midnight black cotton Pathani kurta with a stand collar',
   },
 };
