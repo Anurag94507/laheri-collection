@@ -1,11 +1,8 @@
 // Product visuals for the storefront.
 //
-// The catalogue photographs that ship with the shop are generic apparel shots,
-// so each seeded piece is shown with its own garment illustration card, except
-// where a real photograph clearly shows that exact piece. Anything the
-// shopkeeper uploads through the admin panel always wins. The lookbook uses the
-// same helpers, so a piece clicked in the lookbook opens with the same image.
-const art = (slug) => `/images/products/${slug}.svg`;
+// Every seeded piece has its own product photograph in PHOTO_PIECES. Anything
+// the shopkeeper uploads through the admin panel always wins. The lookbook uses
+// the same helpers, so a piece clicked in the lookbook opens with the same image.
 
 const PHOTO_PIECES = {
   'formal-white': {
@@ -60,23 +57,43 @@ const PHOTO_PIECES = {
     image: '/images/products/festive-maroon.jpg',
     alt: 'Maroon silk-blend festive kurta with a gold border and matching stole',
   },
+  'kurta-olive': {
+    image: '/images/products/kurta-olive.jpg',
+    alt: 'Olive green linen kurta with half sleeves and a hidden button placket',
+  },
+  'festive-gold': {
+    image: '/images/products/festive-gold.jpg',
+    alt: 'Gold jacquard Nehru jacket with floral weave over a cream kurta',
+  },
+  'festive-green': {
+    image: '/images/products/festive-green.jpg',
+    alt: 'Emerald green silk-blend kurta with tonal embroidery at the collar and placket',
+  },
+  'casual-olive': {
+    image: '/images/products/casual-olive.jpg',
+    alt: 'Olive green heavyweight cotton T-shirt with a ribbed crew neck',
+  },
+  'casual-navy': {
+    image: '/images/products/casual-navy.jpg',
+    alt: 'Navy blue pique cotton polo T-shirt with a two-button placket',
+  },
+  'casual-denim': {
+    image: '/images/products/casual-denim.jpg',
+    alt: 'Dark indigo slim fit stretch jeans with a brown leather belt',
+  },
+  'casual-hoodie': {
+    image: '/images/products/casual-hoodie.jpg',
+    alt: 'Terracotta brushed fleece hoodie with a double-layer hood and kangaroo pocket',
+  },
+  'dhoti-cream': {
+    image: '/images/products/dhoti-cream.jpg',
+    alt: 'Cream handloom cotton dhoti with a woven gold zari border',
+  },
+  'dhoti-black': {
+    image: '/images/products/dhoti-black.jpg',
+    alt: 'Black silk dhoti with a gold border and matching angavastram over a cream kurta',
+  },
 };
-
-// Slugs that have their own illustration card in /public/images/products.
-const ART_SLUGS = new Set([
-  'casual-denim',
-  'casual-hoodie',
-  'casual-navy',
-  'casual-olive',
-  'dhoti-black',
-  'dhoti-cream',
-  'festive-gold',
-  'festive-green',
-  'formal-blue',
-  'formal-check',
-  'formal-white',
-  'kurta-olive',
-]);
 
 const FALLBACK_PHOTO = '/images/photos/cloth-2.jpg';
 
@@ -98,8 +115,8 @@ const hashOf = (value) => {
   return hash;
 };
 
-// The storefront image for a piece. Order: admin upload, matched real photo,
-// own illustration card, stored photograph, generic fallback.
+// The storefront image for a piece. Order: admin upload, matched product photo,
+// stored photograph, generic fallback.
 export function garmentImage(product) {
   if (!product) return FALLBACK_PHOTO;
   const slug = slugOf(product);
@@ -109,8 +126,6 @@ export function garmentImage(product) {
 
   const photo = PHOTO_PIECES[slug];
   if (photo) return photo.image;
-
-  if (ART_SLUGS.has(slug)) return art(slug);
 
   const stored = (product.images || []).find(isRealPhoto);
   return stored || FALLBACK_PHOTO;
@@ -124,11 +139,11 @@ export function garmentAlt(product) {
   if (uploaded) return product.name;
   const photo = PHOTO_PIECES[slug];
   if (photo) return photo.alt;
-  return `${product.name}, garment illustration`;
+  return product.name;
 }
 
 // A genuine second photograph for the hover swap. Fabric-weave swatches and
-// illustration cards are not photographs, so they never count as the second look.
+// catalogue photos are not admin uploads, so they never count as the second look.
 export function garmentSecondImage(product) {
   const rest = (product?.images || []).filter(isRealPhoto);
   const primary = garmentImage(product);
