@@ -162,7 +162,7 @@ export default function ProductDetail() {
                     active === index ? 'border-navy' : 'border-transparent opacity-55 hover:opacity-100'
                   }`}
                 >
-                  <img src={image} alt="" className="h-full w-full object-cover" />
+                  <img src={image} alt={`${product.name} view ${index + 1}`} className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>

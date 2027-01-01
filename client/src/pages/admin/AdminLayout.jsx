@@ -62,7 +62,7 @@ export default function AdminLayout() {
   const sidebar = (
     <div className="flex h-full flex-col">
       <Link to="/admin/dashboard" className="flex items-center gap-3 px-5 py-6">
-        <img src="/logo.svg" alt="" className="h-11 w-11 rounded-full ring-1 ring-gold/40" />
+        <img src="/logo.svg" alt="Laheri Collection logo" className="h-11 w-11 rounded-full ring-1 ring-gold/40" />
         <div>
           <p className="font-display text-xl leading-none text-surface">{settings?.shop?.name || 'Laheri Collection'}</p>
           <p className="mt-1 text-[9px] uppercase tracking-[0.24em] text-parchment/40">Shopkeeper console</p>

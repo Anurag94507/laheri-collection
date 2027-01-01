@@ -7,7 +7,7 @@ import { IconArrowRight, IconCheck, IconPhone, IconSparkles, IconWhatsApp } from
 const VALUES = [
   { title: 'Fabric first', text: 'Cotton that breathes in June, wool that holds its shape in December. We feel every bolt before it reaches the rail.' },
   { title: 'Fitted, not guessed', text: 'Free alterations within three days, measured in the shop by the same hands that cut the cloth.' },
-  { title: 'Fair shelf prices', text: 'No inflated MRP, no fake discounts. A clear price on every tag, and seasonal offers when they are real.' },
+  { title: 'Fair shelf prices', text: 'A clear price on every tag. Discounts are real seasonal or stock markdowns, never invented MRP.' },
   { title: 'For the whole family', text: 'Ethnic, western, casual, formal and festive — one shop for the wedding, the office and the everyday.' },
 ];
 

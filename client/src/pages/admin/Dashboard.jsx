@@ -189,7 +189,7 @@ export default function Dashboard() {
             <ul className="space-y-2.5">
               {lowStock.map((item) => (
                 <li key={item.id} className="flex items-center gap-3">
-                  <img src={item.image} alt="" className="h-10 w-8 flex-none rounded object-cover" />
+                  <img src={item.image} alt={item.name} className="h-10 w-8 flex-none rounded object-cover" />
                   <span className="min-w-0 flex-1 truncate text-xs text-navy/75">{item.name}</span>
                   <span className={`text-[10px] font-semibold uppercase tracking-wide ${item.stock <= 2 ? 'text-error' : 'text-gold-dark'}`}>{item.stock} left</span>
                 </li>

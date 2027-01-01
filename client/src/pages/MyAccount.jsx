@@ -136,7 +136,7 @@ export default function MyAccount() {
                 <ul className="divide-y divide-navy/5">
                   {items.map((item) => (
                     <li key={item.key} className="flex gap-4 p-4">
-                      <img src={item.image} alt="" className="h-24 w-20 flex-none rounded-lg object-cover" />
+                      <img src={item.image} alt={item.name} className="h-24 w-20 flex-none rounded-lg object-cover" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-medium text-navy">{item.name}</p>
                         <p className="mt-0.5 text-xs text-ink/45">
@@ -233,7 +233,7 @@ export default function MyAccount() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   {(order.items || []).slice(0, 4).map((item) => (
                     <div key={`${order._id}-${item.productId}-${item.size}`} className="flex items-center gap-2 rounded-lg bg-navy/5 p-1.5 pr-3">
-                      {item.image && <img src={item.image} alt="" className="h-9 w-8 rounded object-cover" />}
+                      {item.image && <img src={item.image} alt={item.name} className="h-9 w-8 rounded object-cover" />}
                       <span className="text-[11px] text-navy/70">
                         {item.productName} · {item.size}{item.color ? ` · ${item.color}` : ''} × {item.quantity}
                       </span>

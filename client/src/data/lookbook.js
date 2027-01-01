@@ -129,6 +129,7 @@ function resolvePieces(ids, byId) {
         name: live.name,
         category: live.category,
         image: visual.image,
+        alt: visual.alt,
         href: `/collections/${live._id}`,
       };
     })

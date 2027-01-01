@@ -95,7 +95,7 @@ function StoryModel({ progress, look, spec, introScale, active }) {
     <motion.div
       aria-hidden={!active}
       style={{ opacity, x }}
-      className="pointer-events-none absolute inset-0 flex items-end justify-center"
+      className="pointer-events-none absolute inset-0 flex items-end justify-center lg:pr-[190px] xl:pr-[220px]"
     >
       <motion.div
         style={{ scale: introScale }}
@@ -166,13 +166,14 @@ function FloatingPiece({ progress, item, index, win, pos, active }) {
         >
           <img
             src={item.image}
-            alt=""
+            alt={item.alt || item.name}
             width="400"
             height="500"
             loading="lazy"
             decoding="async"
             draggable="false"
             className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            sizes="(max-width: 640px) 88px, 144px"
           />
         </div>
         <p className="mt-1.5 hidden text-[8px] font-semibold uppercase leading-[1.35] tracking-[0.14em] text-ink/55 sm:block">
@@ -221,7 +222,7 @@ function StoryCaption({ progress, chapter, win, active }) {
     <motion.div
       aria-hidden={!active}
       style={{ opacity, y, pointerEvents: active ? 'auto' : 'none' }}
-      className="absolute bottom-[92px] left-5 right-5 z-40 flex items-end justify-between gap-4 sm:bottom-9 sm:left-8 sm:right-8 md:bottom-[96px] md:left-[92px] lg:bottom-9 lg:left-[96px] lg:right-[164px]"
+      className="absolute bottom-[92px] left-5 right-5 z-50 flex items-end justify-between gap-4 sm:bottom-9 sm:left-8 sm:right-8 md:bottom-[96px] md:left-[92px] lg:bottom-9 lg:left-[96px] lg:right-8 xl:right-10"
     >
       <div className="min-w-0 max-w-[72%] sm:max-w-[42%]">
         <p className="text-[8px] font-semibold uppercase tracking-[0.24em] text-ink/55 sm:text-[10px] sm:tracking-[0.26em]">
@@ -237,7 +238,7 @@ function StoryCaption({ progress, chapter, win, active }) {
         </Link>
       </div>
 
-      <div className="hidden max-w-[260px] text-right sm:block">
+      <div className="hidden max-w-[200px] text-right lg:block xl:max-w-[230px]">
         <p className="text-[10px] font-semibold uppercase leading-relaxed tracking-[0.24em] text-ink/80">
           {chapter.note}
         </p>
@@ -295,7 +296,7 @@ function StaticStory({ story }) {
                         <span className="block aspect-[4/5] overflow-hidden rounded-[3px] bg-[#e2d7c7]">
                           <img
                             src={piece.image}
-                            alt=""
+                            alt={piece.alt || piece.name}
                             width="300"
                             height="375"
                             loading="lazy"

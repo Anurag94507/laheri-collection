@@ -436,7 +436,7 @@ export default function Collections() {
           <div className="flex flex-1 gap-2 overflow-x-auto">
             {compare.map((product) => (
               <div key={product._id} className="flex items-center gap-2">
-                <img src={garmentImage(product)} alt="" className="h-9 w-7 object-cover" />
+                <img src={garmentImage(product)} alt={product.name} className="h-9 w-7 object-cover" />
                 <div className="max-w-[110px]">
                   <p className="truncate text-[11px] font-medium text-navy">{product.name}</p>
                   <button

@@ -463,7 +463,7 @@ export default function Checkout() {
             <div className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-1">
               {items.map((item) => (
                 <div key={item.key} className="flex gap-3">
-                  <img src={item.image} alt="" className="h-16 w-14 flex-none rounded object-cover" />
+                  <img src={item.image} alt={item.name} className="h-16 w-14 flex-none rounded object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-navy">{item.name}</p>
                     <p className="text-[11px] text-ink/40">Size {item.size}{item.color ? ` · ${item.color}` : ''} · Qty {item.quantity}</p>

@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="container-x grid gap-10 py-14 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-full ring-1 ring-cream/20" />
+            <img src="/logo.svg" alt={`${shop.name} logo`} width="44" height="44" loading="lazy" className="h-11 w-11 rounded-full ring-1 ring-cream/20" />
             <div>
               <p className="font-display text-[22px] text-cream">{shop.name}</p>
               <p className="text-[9px] uppercase tracking-[0.28em] text-gold-light/80">Dressed for every occasion</p>
@@ -69,7 +69,10 @@ export default function Footer() {
             <li><Link to="/track" className="transition hover:text-cream">Track an order</Link></li>
             <li><Link to="/spin-wheel" className="transition hover:text-cream">Play &amp; win</Link></li>
             <li><Link to="/chatbot" className="transition hover:text-cream">Ask Laheri</Link></li>
-            <li><Link to="/admin/login" className="transition hover:text-cream">Shopkeeper login</Link></li>
+            <li><Link to="/privacy" className="transition hover:text-cream">Privacy Policy</Link></li>
+            <li><Link to="/terms" className="transition hover:text-cream">Terms &amp; Conditions</Link></li>
+            <li><Link to="/returns" className="transition hover:text-cream">Return &amp; Refund Policy</Link></li>
+            <li><Link to="/shipping" className="transition hover:text-cream">Shipping Policy</Link></li>
           </ul>
         </div>
 

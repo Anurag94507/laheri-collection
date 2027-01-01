@@ -482,12 +482,12 @@
 }
 
 .story-section {
-  height: 340vh;
+  height: 240vh;
 }
 
 @media (max-width: 639px) {
   .story-section {
-    height: 300vh;
+    height: 190vh;
   }
 }
 

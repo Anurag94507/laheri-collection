@@ -68,7 +68,7 @@ export default function SectionHead({ eyebrow, title, description, align = 'left
           {words.map((word, index) => (
             <span
               key={`${word}-${index}`}
-              className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom"
+              className="-mb-[0.22em] inline-block overflow-hidden pb-[0.22em] align-bottom"
             >
               <motion.span variants={WORD} className="inline-block">
                 {word}

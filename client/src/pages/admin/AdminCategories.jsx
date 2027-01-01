@@ -88,7 +88,7 @@ export default function AdminCategories() {
               <li key={category._id} className="flex items-center gap-4 px-5 py-3.5">
                 <img
                   src={category.image}
-                  alt=""
+                  alt={category.name}
                   className="h-14 w-12 flex-none rounded-lg bg-navy/5 object-cover"
                   onError={(event) => {
                     event.currentTarget.style.visibility = 'hidden';

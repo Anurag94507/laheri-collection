@@ -116,7 +116,7 @@ const RIBBON = [
 const WHY_US = [
   { title: 'Fabric first', text: 'Cotton, linen and wool blends felt by hand before they ever reach the rail.' },
   { title: 'Fitted in the shop', text: 'Free alterations within three days, measured by the people who cut the cloth.' },
-  { title: 'Honest shelf prices', text: 'The price on the tag is the price you pay — no invented MRP, no fake discounts.' },
+  { title: 'Honest shelf prices', text: 'Every discount is a real season or stock markdown. The price on the tag is the price you pay.' },
   { title: 'One shop, every occasion', text: 'Ethnic, formal, casual and festive, for the wedding and the ordinary Tuesday.' },
 ];
 
@@ -213,7 +213,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* The rail                                                         */}
       {/* ---------------------------------------------------------------- */}
-      <section id="new-arrivals" className="scroll-mt-24 py-14 sm:py-20">
+      <section id="new-arrivals" className="scroll-mt-24 py-10 sm:py-14">
         <div className="container-x">
           <SectionHead
             eyebrow="Just arrived"
@@ -265,7 +265,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Categories                                                       */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-y border-ink/10 bg-paper py-14 sm:py-20">
+      <section className="border-y border-ink/10 bg-paper py-10 sm:py-14">
         <div className="container-x">
           <SectionHead
             eyebrow="Shop by occasion"
@@ -343,7 +343,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Featured edit                                                    */}
       {/* ---------------------------------------------------------------- */}
-      <section className="container-x py-14 sm:py-20">
+      <section className="container-x py-10 sm:py-14">
         <SectionHead
           eyebrow="The featured edit"
           title="Pieces we keep coming back to"
@@ -372,12 +372,15 @@ export default function Home() {
             ))}
           </div>
         )}
+        <p className="mt-6 text-[11px] leading-relaxed text-ink/45">
+          Crossed-out prices are our own earlier prices for seasonal or stock markdowns. No inflated MRP.
+        </p>
       </section>
 
       {/* ---------------------------------------------------------------- */}
       {/* From the shop floor                                              */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-y border-ink/10 bg-paper py-14 sm:py-20">
+      <section className="border-y border-ink/10 bg-paper py-10 sm:py-14">
         <div className="container-x">
           <SectionHead
             eyebrow="From the shop floor"
@@ -426,7 +429,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Offer + Play & Win                                               */}
       {/* ---------------------------------------------------------------- */}
-      <section className="container-x py-14 sm:py-16">
+      <section className="container-x py-10 sm:py-12">
         <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
           {offers && (
             <div className="relative flex flex-col justify-center gap-6 overflow-hidden bg-navy p-6 text-cream sm:p-9">
@@ -490,7 +493,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Why us                                                           */}
       {/* ---------------------------------------------------------------- */}
-      <section className="border-y border-ink/10 bg-paper py-14 sm:py-20">
+      <section className="border-y border-ink/10 bg-paper py-10 sm:py-14">
         <div className="container-x">
           <div className="max-w-xl">
             <p className="eyebrow-line">The Laheri way</p>
@@ -513,7 +516,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Testimonials                                                     */}
       {/* ---------------------------------------------------------------- */}
-      <section className="container-x py-14 sm:py-20">
+      <section className="container-x py-10 sm:py-14">
         <SectionHead
           eyebrow="Word of mouth"
           title="Loved by our customers"
@@ -550,7 +553,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Ask Laheri + Visit                                               */}
       {/* ---------------------------------------------------------------- */}
-      <section className="container-x pb-14 sm:pb-20">
+      <section className="container-x pb-10 sm:pb-14">
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="bg-navy p-7 text-cream sm:p-10">
             <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light">
@@ -634,7 +637,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- */}
       {/* Newsletter                                                       */}
       {/* ---------------------------------------------------------------- */}
-      <section className="container-x pb-16">
+      <section className="container-x pb-12">
         <div className="grid items-center gap-7 border border-ink/15 bg-paper px-6 py-9 sm:px-10 md:grid-cols-2 md:gap-12">
           <div>
             <p className="eyebrow-line">The list</p>
@@ -661,6 +664,7 @@ export default function Home() {
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     id="newsletter-email"
+                    name="email"
                     type="email"
                     required
                     value={email}
@@ -674,7 +678,7 @@ export default function Home() {
                   </button>
                 </div>
                 <p className="mt-2 text-[11px] text-ink/40">
-                  We confirm subscriptions on WhatsApp so your inbox stays clean.
+                  We open WhatsApp so you can confirm your email subscription — no clutter in your inbox.
                 </p>
               </>
             )}

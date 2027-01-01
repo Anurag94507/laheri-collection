@@ -176,7 +176,7 @@ export default function ClothingRack({ products = [], onSelect, ariaLabel = 'Clo
       </div>
 
       <div className="container-x mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <p className="text-[10px] uppercase tracking-[0.24em] text-ink/40">
+        <p className="text-[10px] uppercase tracking-[0.24em] text-ink/40 md:pl-14">
           <span className="hidden sm:inline">Slide the hangers · click a piece to try it</span>
           <span className="sm:hidden">Swipe the rail</span>
         </p>

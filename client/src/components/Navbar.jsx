@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { cartCount, useCart } from '../store/cart.js';
 import { useBagFx } from '../store/bagFx.js';
 import { useSettings } from '../context/SettingsContext.jsx';
-import { IconArrowRight, IconBag, IconClose, IconLock, IconMenu, IconSearch, IconUser, IconWhatsApp } from './Icons.jsx';
+import { IconArrowRight, IconBag, IconClose, IconMenu, IconSearch, IconUser, IconWhatsApp } from './Icons.jsx';
 import { whatsappHref } from './SendCodeLinks.jsx';
 import InstallApp from './InstallApp.jsx';
 
@@ -143,13 +143,6 @@ export default function Navbar() {
             >
               <IconUser size={17} />
             </Link>
-            <Link
-              to="/admin/login"
-              className="hidden h-10 w-10 items-center justify-center text-ink/55 transition hover:text-ink xl:flex"
-              aria-label="Shopkeeper login"
-            >
-              <IconLock size={16} />
-            </Link>
             <InstallApp className="hidden h-10 w-10 text-ink/55 hover:text-ink xl:inline-flex" />
             <Link
               to="/cart"
@@ -223,7 +216,7 @@ export default function Navbar() {
                   <Link to="/account" className="font-medium text-ink">
                     My account
                   </Link>
-                  <Link to="/admin/login">Shopkeeper login →</Link>
+                  <Link to="/track">Track order</Link>
                 </div>
               </div>
             </motion.div>

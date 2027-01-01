@@ -134,7 +134,7 @@ export default function AdminProducts() {
           <ul className="max-h-[620px] divide-y divide-navy/5 overflow-y-auto">
             {items.map((product) => (
               <li key={product._id} className="flex items-center gap-3 px-5 py-3">
-                <img src={garmentImage(product)} alt="" className="h-14 w-12 flex-none rounded-lg bg-navy/5 object-cover" />
+                <img src={garmentImage(product)} alt={product.name} className="h-14 w-12 flex-none rounded-lg bg-navy/5 object-cover" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-navy">{product.name}</p>
                   <p className="text-[11px] text-ink/40">

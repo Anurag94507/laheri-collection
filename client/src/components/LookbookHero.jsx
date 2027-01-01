@@ -198,18 +198,18 @@ export default function LookbookHero({ products = [] }) {
                       <span className="block aspect-[4/5] overflow-hidden rounded-[2px] bg-[#e2d7c7] shadow-[0_12px_24px_-20px_rgba(25,22,18,0.55)]">
                         <img
                           src={piece.image}
-                          alt=""
+                          alt={piece.alt || piece.name}
                           width="160"
                           height="200"
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                           draggable="false"
                           className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                         />
                       </span>
-                      <span className="mt-1.5 flex items-center justify-between gap-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-ink/45 transition group-hover:text-ink">
-                        <span className="truncate">{piece.category}</span>
-                        <IconArrowRight size={9} className="flex-none" />
+                      <span className="mt-1.5 flex items-start justify-between gap-1 text-[8px] font-semibold uppercase leading-[1.3] tracking-[0.12em] text-ink/55 transition group-hover:text-ink">
+                        <span className="line-clamp-2">{piece.name}</span>
+                        <IconArrowRight size={9} className="mt-0.5 flex-none" />
                       </span>
                     </Link>
                   </motion.li>

@@ -45,7 +45,7 @@ export default function AdminLogin() {
         <div className="absolute inset-0 bg-gradient-to-br from-navy via-navy/90 to-navy/50" />
 
         <Link to="/" className="relative flex items-center gap-3">
-          <img src="/logo.svg" alt="" className="h-12 w-12 rounded-full ring-1 ring-gold/40" />
+          <img src="/logo.svg" alt="Laheri Collection logo" className="h-12 w-12 rounded-full ring-1 ring-gold/40" />
           <div>
             <p className="font-display text-2xl">Laheri Collection</p>
             <p className="text-[9px] uppercase tracking-[0.3em] text-parchment/50">Shop operations</p>

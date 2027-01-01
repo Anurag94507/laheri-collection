@@ -15,6 +15,7 @@ import ProductDetail from './pages/ProductDetail.jsx';
 import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
 import TrackOrder from './pages/TrackOrder.jsx';
+import Policy from './pages/Policy.jsx';
 import Offers from './pages/Offers.jsx';
 import SpinWheel from './pages/SpinWheel.jsx';
 import PuzzleGame from './pages/PuzzleGame.jsx';
@@ -142,6 +143,10 @@ export default function App() {
           />
           <Route path="/track" element={<TrackOrder />} />
           <Route path="/track/:orderId" element={<TrackOrder />} />
+          <Route path="/privacy" element={<Policy kind="privacy" />} />
+          <Route path="/terms" element={<Policy kind="terms" />} />
+          <Route path="/returns" element={<Policy kind="returns" />} />
+          <Route path="/shipping" element={<Policy kind="shipping" />} />
           <Route path="/offers" element={<Offers />} />
           <Route path="/spin-wheel" element={<SpinWheel />} />
           <Route path="/puzzle" element={<PuzzleGame />} />

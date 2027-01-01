@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   customerPasswordLogin,
@@ -136,7 +136,7 @@ export default function AccountLogin() {
       <div className="w-full max-w-md overflow-hidden rounded-3xl border border-navy/10 bg-surface shadow-lift">
         <div className="bg-navy px-7 py-7 text-surface">
           <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="" className="h-12 w-12 rounded-full ring-1 ring-gold/40" />
+            <img src="/logo.svg" alt="Laheri Collection logo" className="h-12 w-12 rounded-full ring-1 ring-gold/40" />
             <div>
               <p className="font-display text-2xl leading-none">Customer login</p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-parchment/50">
@@ -388,12 +388,6 @@ export default function AccountLogin() {
             </p>
           </div>
 
-          <p className="mt-5 text-center text-[11px] text-ink/40">
-            Shopkeeper?{' '}
-            <Link to="/admin/login" className="font-medium text-navy underline underline-offset-4">
-              Admin login
-            </Link>
-          </p>
         </div>
       </div>
     </div>
