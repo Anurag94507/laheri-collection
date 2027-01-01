@@ -27,10 +27,10 @@ export const defaultSettings = {
     whatsapp: 'https://wa.me/91 7800509636',
     handle: '@laheri.collection',
     posts: [
-      { image: '/images/social/post-1.svg', caption: 'New kurta collection now in store.', url: 'https://instagram.com' },
-      { image: '/images/social/post-2.svg', caption: 'Festive sherwanis available.', url: 'https://instagram.com' },
-      { image: '/images/social/post-3.svg', caption: 'Linen kurtas for summer.', url: 'https://instagram.com' },
-      { image: '/images/social/post-4.svg', caption: 'Office formal shirts - new arrival.', url: 'https://instagram.com' },
+      { image: '/images/photos/cloth-2.jpg', caption: 'New kurta collection now in store.', url: 'https://instagram.com' },
+      { image: '/images/photos/cloth-3.jpg', caption: 'Festive sherwanis available.', url: 'https://instagram.com' },
+      { image: '/images/photos/cloth-5.jpg', caption: 'Linen kurtas for summer.', url: 'https://instagram.com' },
+      { image: '/images/photos/cloth-4.jpg', caption: 'Office formal shirts - new arrival.', url: 'https://instagram.com' },
     ],
   },
   offers: {
@@ -75,7 +75,7 @@ export const defaultSettings = {
     { name: 'Formal Shirt', blurb: 'Office ready', image: '/images/photos/cloth-4.jpg' },
     { name: 'Casual Wear', blurb: 'Easy weekends', image: '/images/photos/cloth-9.jpg' },
     { name: 'Festive Special', blurb: 'Diwali, Eid, Holi', image: '/images/photos/cloth-1.jpg' },
-    { name: 'Dhoti', blurb: 'Traditional drape', image: '/images/products/dhoti-cream.svg' },
+    { name: 'Dhoti', blurb: 'Traditional drape', image: '/images/products/dhoti-cream.jpg' },
   ],
 };
 

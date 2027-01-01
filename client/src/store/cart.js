@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { garmentImage } from '../data/garments.js';
 
 const keyFor = (productId, size, color = '') => `${productId}::${size}::${color}`;
 
@@ -35,7 +36,7 @@ export const useCart = create(
                 productId: product._id,
                 name: product.name,
                 price,
-                image: product.images?.[0] || '',
+                image: garmentImage(product),
                 category: product.category,
                 size: chosenSize,
                 color: chosenColour,

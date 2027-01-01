@@ -16,12 +16,12 @@ import {
 const router = Router();
 
 const CATEGORY_IMAGE = {
-  Kurta: '/images/products/kurta-royal.svg',
-  Sherwani: '/images/products/sherwani-ivory.svg',
-  'Formal Shirt': '/images/products/formal-blue.svg',
-  'Casual Wear': '/images/products/casual-olive.svg',
-  'Festive Special': '/images/products/festive-maroon.svg',
-  Dhoti: '/images/products/dhoti-cream.svg',
+  Kurta: '/images/products/kurta-royal.jpg',
+  Sherwani: '/images/products/sherwani-ivory.jpg',
+  'Formal Shirt': '/images/products/formal-linen.jpg',
+  'Casual Wear': '/images/products/casual-olive.jpg',
+  'Festive Special': '/images/products/festive-maroon.jpg',
+  Dhoti: '/images/products/dhoti-cream.jpg',
 };
 
 export const effectivePrice = (product) =>
@@ -133,7 +133,7 @@ router.get(
       name: 'Sale',
       blurb: 'Last pieces, best prices',
       count: products.filter((product) => discountPercent(product) > 0).length,
-      image: '/images/products/sale.svg',
+      image: '/images/photos/cloth-1.jpg',
     });
 
     res.json({ categories: base });

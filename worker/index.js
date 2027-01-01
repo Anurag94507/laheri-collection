@@ -290,8 +290,40 @@ const discountPercent = (product) =>
   Number(product.discountPrice) > 0
     ? Math.round(((Number(product.price) - Number(product.discountPrice)) / Number(product.price)) * 100)
     : 0;
+// Old illustration cards were removed. Map stored SVG paths to real photos so
+// older catalogue rows, carts and admin lists never point at a missing file.
+const REMOVED_ART = /^\/images\/(fabric|social)\//i;
+const DEFAULT_PRODUCT_PHOTO = '/images/photos/cloth-2.jpg';
+const cleanImageList = (images) => {
+  const output = [];
+  for (const raw of Array.isArray(images) ? images : []) {
+    const src = String(raw || '').trim();
+    if (!src || REMOVED_ART.test(src)) continue;
+    if (/\.svg(\?.*)?$/i.test(src)) {
+      if (src === '/images/products/sale.svg') { output.push('/images/photos/cloth-1.jpg'); continue; }
+      const match = src.match(/^\/images\/products\/([a-z0-9-]+)\.svg$/i);
+      if (match) { output.push(`/images/products/${match[1]}.jpg`); continue; }
+      continue;
+    }
+    output.push(src);
+  }
+  return [...new Set(output)];
+};
+const productImages = (product) => {
+  const cleaned = cleanImageList(product?.images);
+  return cleaned.length ? cleaned : [DEFAULT_PRODUCT_PHOTO];
+};
+const newProductImages = (images) => {
+  const cleaned = cleanImageList(images);
+  return cleaned.length ? cleaned : ['/images/products/kurta-royal.jpg'];
+};
+const categoryPhoto = (category, products) => {
+  const first = products.find((product) => product.category === category.name);
+  return (first && productImages(first)[0]) || cleanImageList([category.image])[0] || DEFAULT_PRODUCT_PHOTO;
+};
 const decorate = (product) => ({
   ...product,
+  images: productImages(product),
   effectivePrice: effectivePrice(product),
   discountPercent: discountPercent(product),
 });
@@ -591,7 +623,7 @@ function dashboard({ bills, orders, customers, products, campaigns, chatLogs, se
       .filter((product) => Number(product.stock) < 5)
       .sort((a, b) => Number(a.stock) - Number(b.stock))
       .slice(0, 6)
-      .map((product) => ({ id: product._id, name: product.name, stock: product.stock, image: product.images?.[0] })),
+      .map((product) => ({ id: product._id, name: product.name, stock: product.stock, image: productImages(product)[0] })),
     recent,
   };
 }
@@ -664,7 +696,7 @@ async function handleApi(request, env, url) {
         sizes: input.sizes || ['S', 'M', 'L', 'XL', 'XXL'],
         colors: input.colors || [],
         stock: Number(input.stock) || 0,
-        images: input.images?.length ? input.images : ['/images/products/kurta-royal.svg'],
+        images: newProductImages(input.images),
         fabric: input.fabric || '',
         tags: input.tags || [],
         isFeatured: Boolean(input.isFeatured),
@@ -685,7 +717,7 @@ async function handleApi(request, env, url) {
       const base = categories.map((category) => ({
         ...category,
         count: products.filter((product) => product.category === category.name).length,
-        image: products.find((product) => product.category === category.name)?.images?.[0] || category.image,
+        image: categoryPhoto(category, products),
       }));
       for (const name of new Set(products.map((product) => product.category))) {
         if (!base.some((entry) => entry.name === name)) {
@@ -693,11 +725,11 @@ async function handleApi(request, env, url) {
             name,
             blurb: 'Explore the range',
             count: products.filter((product) => product.category === name).length,
-            image: products.find((product) => product.category === name)?.images?.[0],
+            image: categoryPhoto({ name }, products),
           });
         }
       }
-      base.push({ name: 'Sale', blurb: 'Last pieces, best prices', count: products.filter((product) => discountPercent(product) > 0).length, image: '/images/products/sale.svg' });
+      base.push({ name: 'Sale', blurb: 'Last pieces, best prices', count: products.filter((product) => discountPercent(product) > 0).length, image: '/images/photos/cloth-1.jpg' });
       return json({ categories: base });
     }
     if (rest.length === 1 && rest[0] !== 'categories') {
@@ -748,7 +780,7 @@ async function handleApi(request, env, url) {
       if (!name) return fail(400, 'Category name is required.');
       const categories = await listDocs(env, 'categories');
       if (categories.some((category) => category.name === name)) return fail(409, 'That category already exists.');
-      const category = { _id: newId(), name, blurb: input.blurb || 'Explore the range', image: input.image || '/images/products/kurta-royal.svg', active: input.active !== false, createdAt: nowIso() };
+      const category = { _id: newId(), name, blurb: input.blurb || 'Explore the range', image: cleanImageList([input.image])[0] || DEFAULT_PRODUCT_PHOTO, active: input.active !== false, createdAt: nowIso() };
       await putDoc(env, 'categories', category);
       return json({ category, message: `${name} added.` }, 201);
     }
@@ -1311,7 +1343,7 @@ async function handleApi(request, env, url) {
           quantity,
           unitPrice: round(unitPrice),
           totalPrice: round(unitPrice * quantity),
-          image: product.images?.[0] || '',
+          image: productImages(product)[0],
         });
       }
 

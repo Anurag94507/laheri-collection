@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { getDb } from './db/index.js';
-import { products as productSeed, PRODUCT_IMAGES } from './data/products.js';
+import { products as productSeed } from './data/products.js';
 import { defaultSettings } from './services/settings.js';
 import { computeTotals } from './services/pricing.js';
 import { newId } from './utils/ids.js';
@@ -83,9 +83,7 @@ const productDocs = productSeed.map((product) => {
     _id: `prd_${product.slug}`,
     ...rest,
     slug: product.slug,
-    images: photo
-      ? [`/images/photos/${photo}.jpg`, ...PRODUCT_IMAGES.map((name) => `/images/fabric/${name}.svg`)]
-      : [`/images/products/${product.slug}.svg`, ...PRODUCT_IMAGES.map((name) => `/images/fabric/${name}.svg`)],
+    images: [photo ? `/images/photos/${photo}.jpg` : `/images/products/${product.slug}.jpg`],
     washCare: 'Gentle machine wash cold, or dry clean for silk and velvet. Iron on low heat.',
     createdAt: iso(daysAgo),
   };
@@ -157,7 +155,7 @@ await db.replaceCollection('bags', [
         productId: 'prd_kurta-royal',
         name: bySlug['kurta-royal']?.name || 'Royal Indigo Cotton Kurta',
         price: bySlug['kurta-royal']?.discountPrice || bySlug['kurta-royal']?.price || 2499,
-        image: '/images/products/kurta-royal.svg',
+        image: '/images/products/kurta-royal.jpg',
         category: 'Kurta',
         size: 'L',
         quantity: 1,

@@ -490,4 +490,3 @@ export const products = [
   },
 ];
 
-export const PRODUCT_IMAGES = ['weave-1', 'weave-2', 'weave-3'];

@@ -13,7 +13,7 @@ function normalize(body, existing = {}) {
   return {
     name,
     blurb: asString(body.blurb, existing.blurb || 'Explore the range'),
-    image: asString(body.image, existing.image || '/images/products/kurta-royal.svg'),
+    image: asString(body.image, existing.image || '/images/products/kurta-royal.jpg'),
     active: body.active !== undefined ? asBool(body.active) : existing.active !== false,
   };
 }
@@ -32,7 +32,7 @@ router.get(
         _id: `cat_${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
         name,
         blurb: 'Explore the range',
-        image: products.find((product) => product.category === name)?.images?.[0] || '/images/products/kurta-royal.svg',
+        image: products.find((product) => product.category === name)?.images?.[0] || '/images/products/kurta-royal.jpg',
         active: true,
       }));
     }
