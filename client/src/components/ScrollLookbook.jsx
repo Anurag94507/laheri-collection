@@ -224,16 +224,16 @@ function StoryCaption({ progress, chapter, win, active }) {
       style={{ opacity, y, pointerEvents: active ? 'auto' : 'none' }}
       className="absolute bottom-[92px] left-5 right-5 z-50 flex items-end justify-between gap-4 sm:left-8 sm:right-8 md:bottom-[96px] md:left-[92px] lg:bottom-[104px] lg:left-[96px] lg:right-8 xl:right-10"
     >
-      <div className="min-w-0 max-w-[72%] sm:max-w-[42%] lg:max-w-[170px] xl:max-w-[200px]">
+      <div className="min-w-0 max-w-[72%] sm:max-w-[42%] lg:w-[170px] lg:max-w-none xl:w-[200px]">
         <p className="text-[8px] font-semibold uppercase tracking-[0.24em] text-ink/55 sm:text-[10px] sm:tracking-[0.26em]">
           {chapter.caption}
         </p>
         <Link
           to={chapter.href}
           tabIndex={active ? 0 : -1}
-          className="group mt-1.5 inline-flex items-start gap-2 font-display text-[19px] italic leading-[1.12] text-ink transition hover:text-gold-dark sm:text-[25px]"
+          className="group mt-1.5 flex w-full items-start gap-2 font-display text-[19px] italic leading-[1.12] text-ink transition hover:text-gold-dark sm:text-[25px]"
         >
-          <span>{lead?.name || chapter.title}</span>
+          <span className="min-w-0">{lead?.name || chapter.title}</span>
           <IconArrowRight size={14} className="mt-1.5 flex-none transition group-hover:translate-x-1" />
         </Link>
       </div>
