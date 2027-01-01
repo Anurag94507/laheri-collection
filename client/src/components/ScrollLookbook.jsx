@@ -107,7 +107,7 @@ function StoryModel({ progress, look, spec, introScale, active }) {
         >
           <img
             src={look.hero}
-            alt={active ? look.alt : ''}
+            alt={look.alt}
             width="900"
             height="1100"
             loading={active ? 'eager' : 'lazy'}
@@ -222,7 +222,7 @@ function StoryCaption({ progress, chapter, win, active }) {
     <motion.div
       aria-hidden={!active}
       style={{ opacity, y, pointerEvents: active ? 'auto' : 'none' }}
-      className="absolute bottom-[92px] left-5 right-5 z-50 flex items-end justify-between gap-4 sm:bottom-9 sm:left-8 sm:right-8 md:bottom-[96px] md:left-[92px] lg:bottom-9 lg:left-[96px] lg:right-8 xl:right-10"
+      className="absolute bottom-[92px] left-5 right-5 z-50 flex items-end justify-between gap-4 sm:left-8 sm:right-8 md:bottom-[96px] md:left-[92px] lg:bottom-[104px] lg:left-[96px] lg:right-8 xl:right-10"
     >
       <div className="min-w-0 max-w-[72%] sm:max-w-[42%]">
         <p className="text-[8px] font-semibold uppercase tracking-[0.24em] text-ink/55 sm:text-[10px] sm:tracking-[0.26em]">

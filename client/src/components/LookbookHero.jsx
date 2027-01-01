@@ -243,7 +243,7 @@ export default function LookbookHero({ products = [] }) {
                     <div className="h-full w-full overflow-hidden rounded-[3px] bg-[#d8ccbc] shadow-[0_40px_80px_-46px_rgba(25,22,18,0.62)] ring-1 ring-ink/10">
                       <img
                         src={look.hero}
-                        alt={isActive ? look.alt : ''}
+                        alt={look.alt}
                         width="900"
                         height="1100"
                         fetchPriority={lookIndex === 0 ? 'high' : 'auto'}
